@@ -1,0 +1,94 @@
+version: "3"
+
+# Signing settings that differ per developer (SIGN_IDENTITY, NOTARY_PROFILE):
+# copy .env.example to .env (gitignored). The environment or the command line
+# (wails3 task ship NOTARY_PROFILE=…) can also set them.
+dotenv: [".env"]
+
+vars:
+  APP_NAME: "Refulgo eSign"
+  BIN_DIR: "bin"
+  PACKAGE_MANAGER: '{{.PACKAGE_MANAGER | default "npm"}}'
+  VITE_PORT: "{{.WAILS_VITE_PORT | default 9245}}"
+  # Target OS for build/package/run: only darwin (macOS) has a platform
+  # Taskfile; the tasks below dispatch to it via this variable.
+  GOOS: "{{.GOOS | default OS}}"
+  # Developer ID signing and notarization for `ship`, from .env: the
+  # certificate's name as the keychain lists it, and the notary profile that
+  # holds the team's App Store Connect API key (xcrun notarytool
+  # store-credentials). See docs/RELEASE.md.
+  SIGN_IDENTITY: "{{.SIGN_IDENTITY}}"
+  NOTARY_PROFILE: "{{.NOTARY_PROFILE}}"
+
+includes:
+  common: ./build/Taskfile.yml
+  darwin: ./build/darwin/Taskfile.yml
+
+tasks:
+  build:
+    summary: Builds the application
+    cmds:
+      - task: "{{.GOOS}}:build"
+
+  package:
+    summary: Packages a universal (arm64 + amd64) app, ad-hoc signed (for testing; runs on this Mac)
+    cmds:
+      - task: "{{.GOOS}}:package:universal"
+
+  run:
+    summary: Runs the application
+    cmds:
+      - task: "{{.GOOS}}:run"
+
+  dev:
+    summary: Runs the application in development mode
+    cmds:
+      - wails3 dev -config ./build/config.yml -port {{.VITE_PORT}}
+
+  notices:
+    summary: Writes THIRD_PARTY_NOTICES.txt (and the frontend's copy) from the release build's Go modules and the bundled npm packages
+    cmds:
+      - go run ./internal/notices/cmd/notices
+
+  ship:
+    summary: Packages a universal (arm64 + amd64) app into a .dmg, both signed and notarized
+    cmds:
+      - task: notices
+      - task: "{{.GOOS}}:package:release"
+
+  ship:adhoc:
+    summary: Packages a universal (arm64 + amd64) app into a .dmg, ad-hoc signed (for testing)
+    cmds:
+      - task: notices
+      - task: "{{.GOOS}}:package:dmg:universal"
+
+  feed:
+    summary: 'Writes bin/updates.json, the release feed, for the DMG and app ship built (DOWNLOAD_URL: where the DMG will be served; NOTES: optional)'
+    platforms: [darwin]
+    # The URL and notes reach the shell as environment variables, never as
+    # command text: quotes, backticks or $ in the notes are kept as written.
+    env:
+      FEED_URL: "{{.DOWNLOAD_URL}}"
+      FEED_NOTES: "{{.NOTES}}"
+    preconditions:
+      - sh: test -f "{{.BIN_DIR}}/{{.APP_NAME}}.dmg" && test -d "{{.BIN_DIR}}/{{.APP_NAME}}.app"
+        msg: 'No "{{.BIN_DIR}}/{{.APP_NAME}}.dmg" or "{{.BIN_DIR}}/{{.APP_NAME}}.app": run `wails3 task ship` first.'
+      - sh: 'case "$FEED_URL" in https://*.dmg) true;; *) false;; esac'
+        msg: 'Pass DOWNLOAD_URL=https://…/<file>.dmg, the address the DMG will be served from.'
+    vars:
+      VERSION:
+        sh: |
+          sed -n 's/^  version: "\([^"]*\)".*/\1/p' build/config.yml | head -1
+    cmds:
+      - |
+        FEED_SUM=$(shasum -a 256 "{{.BIN_DIR}}/{{.APP_NAME}}.dmg" | cut -d' ' -f1) \
+        FEED_SIZE=$(stat -f %z "{{.BIN_DIR}}/{{.APP_NAME}}.dmg") \
+        FEED_VERSION="{{.VERSION}}" FEED_APP="{{.BIN_DIR}}/{{.APP_NAME}}.app" \
+          /usr/bin/python3 -c 'import json, os, datetime; e = os.environ; app = sum(os.lstat(os.path.join(d, f)).st_size for d, _, fs in os.walk(e["FEED_APP"]) for f in fs); print(json.dumps({"version": e["FEED_VERSION"], "url": e["FEED_URL"], "sha256": e["FEED_SUM"], "size": int(e["FEED_SIZE"]), "appSize": app, "minimumSystem": "13.0", "releasedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "notes": e["FEED_NOTES"]}, indent=2))' \
+          > "{{.BIN_DIR}}/updates.json"
+      - cat "{{.BIN_DIR}}/updates.json"
+
+  notary:history:
+    summary: Lists the notarization submissions of the notary profile, with their status
+    cmds:
+      - xcrun notarytool history --keychain-profile "{{.NOTARY_PROFILE}}"

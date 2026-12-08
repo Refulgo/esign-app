@@ -1,0 +1,1811 @@
+{
+ "generated": "2026-12-05",
+ "validatorCommit": "eaef61f",
+ "trust": "pki/root.cert.pem added as a manual trusted certificate",
+ "files": [
+  {
+   "file": "hand-hybrid.01-approval.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "hand-hybrid",
+   "steps": [
+    "approval signature (Sig1, visible, PAdES)"
+   ],
+   "expected": "signature 1 valid, no change",
+   "bytes": 11402,
+   "sha256": "566881db627fa403f7921b9a8035a9969611fd8fb0572ca4993d64318637f75a",
+   "validatorAtEaef61f": [
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus hybrid-reference document: throwaway content",
+    "annotations": [
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "hand-built hybrid-reference file (src/hybrid.py): classic table plus /XRefStm; /Info only in an object stream"
+  },
+  {
+   "file": "hand-hybrid.02-second-signature.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "hand-hybrid",
+   "steps": [
+    "approval signature",
+    "second approval signature (Sig2, new invisible field)"
+   ],
+   "expected": "both valid; signature 1: allowed (signature added)",
+   "bytes": 20041,
+   "sha256": "a61a299458a305492bce4c63034d52c67208321b0e3c2671c2fb151ee67bed90",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "signature (allowed): Signature field “Sig2” signed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    },
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig2",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus hybrid-reference document: throwaway content",
+    "annotations": [
+     "Widget:Sig1",
+     "Widget:Sig2"
+    ]
+   },
+   "baseDescription": "hand-built hybrid-reference file (src/hybrid.py): classic table plus /XRefStm; /Info only in an object stream"
+  },
+  {
+   "file": "hand-hybrid.04-annotation.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "hand-hybrid",
+   "steps": [
+    "approval signature",
+    "Text annotation added to page 1"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 12108,
+   "sha256": "7d19c528f3060a9f7e666f8e0be28f87d73ec82bd4d9fb552a9a1d57dd7233a1",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus hybrid-reference document: throwaway content",
+    "annotations": [
+     "Text",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "hand-built hybrid-reference file (src/hybrid.py): classic table plus /XRefStm; /Info only in an object stream"
+  },
+  {
+   "file": "hand-hybrid.05-dss.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "hand-hybrid",
+   "steps": [
+    "approval signature",
+    "validation data (DSS with VRI: certificates and a CRL)"
+   ],
+   "expected": "signature 1 valid; allowed: validation data",
+   "bytes": 14710,
+   "sha256": "46ad7ab7fc0ff1e0fba3f88141f2411ef0377811425104d8fa4612bff317717d",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus hybrid-reference document: throwaway content",
+    "annotations": [
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "hand-built hybrid-reference file (src/hybrid.py): classic table plus /XRefStm; /Info only in an object stream"
+  },
+  {
+   "file": "hand-hybrid.06-doc-timestamp.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "hand-hybrid",
+   "steps": [
+    "approval signature",
+    "DSS",
+    "document timestamp (and its DSS update)"
+   ],
+   "expected": "signature 1 valid; allowed: validation data, document timestamp; timestamp valid",
+   "bytes": 25842,
+   "sha256": "17b5f9e06cb9ae0bce436abb8fda54012899dbe34094f6e5fb2b18cd89ef2c45",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "dss (allowed): Validation data added",
+      "doc-timestamp (allowed): Document timestamp added",
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    },
+    {
+     "changes": [
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Timestamp-61626c79-4910-470c-9870-13d290f75f13",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus hybrid-reference document: throwaway content",
+    "annotations": [
+     "Widget:Sig1",
+     "Widget:Timestamp-61626c79-4910-470c-9870-13d290f75f13"
+    ]
+   },
+   "baseDescription": "hand-built hybrid-reference file (src/hybrid.py): classic table plus /XRefStm; /Info only in an object stream"
+  },
+  {
+   "file": "hand-hybrid.07-mupdf-annotation.pdf",
+   "writer": "PyMuPDF 2.2 (MuPDF), incremental save",
+   "base": "hand-hybrid",
+   "steps": [
+    "approval signature (pyHanko)",
+    "MuPDF incremental save with a Text annotation"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 12308,
+   "sha256": "45e789b8c6159a0969a7be31f1c0ce75893a27b3351a542e9c3d45a7618c945f",
+   "validatorAtEaef61f": "ERROR: could not read the document structure: unexpected keyword \"xref\" parsing object",
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus hybrid-reference document: throwaway content",
+    "annotations": [
+     "Text",
+     "Widget:Sig1",
+     "Popup"
+    ]
+   },
+   "baseDescription": "hand-built hybrid-reference file (src/hybrid.py): classic table plus /XRefStm; /Info only in an object stream",
+   "note": "MISMATCH: the Go reader cannot read the file (xref-stream update over a hybrid original); PDF.js reads it."
+  },
+  {
+   "file": "hand-hybrid.08-mupdf-properties.pdf",
+   "writer": "PyMuPDF 2.2 (MuPDF), incremental save",
+   "base": "hand-hybrid",
+   "steps": [
+    "approval signature (pyHanko)",
+    "MuPDF incremental save changing only the document properties (keywords)"
+   ],
+   "expected": "signature 1 valid; allowed: document properties",
+   "bytes": 11855,
+   "sha256": "5e373b2c50698b9bcdf4371bad50dba50d6e72017a3b90433b9143a41b78b6d9",
+   "validatorAtEaef61f": "ERROR: could not read the document structure: unexpected keyword \"xref\" parsing object",
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus hybrid-reference document: throwaway content",
+    "annotations": [
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "hand-built hybrid-reference file (src/hybrid.py): classic table plus /XRefStm; /Info only in an object stream",
+   "note": "MISMATCH: as 07: the Go reader cannot read the file; PDF.js reads it."
+  },
+  {
+   "file": "hand-hybrid.12-pdfbox-annotation.pdf",
+   "writer": "Apache PDFBox 3.0.3, saveIncremental",
+   "base": "hand-hybrid",
+   "steps": [
+    "approval signature (pyHanko)",
+    "Text annotation added to page 1 by Apache PDFBox 3.0.3"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 12094,
+   "sha256": "0b0ac7494277826e0eb977dbd8303f495826c8f24157f3df6d9dc3e62ca7ccac",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus hybrid-reference document: throwaway content",
+    "annotations": [
+     "Text",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "hand-built hybrid-reference file (src/hybrid.py): classic table plus /XRefStm; /Info only in an object stream"
+  },
+  {
+   "file": "hand-hybrid.13-itext-annotation.pdf",
+   "writer": "iText Core 8.0.5, append mode",
+   "base": "hand-hybrid",
+   "steps": [
+    "approval signature (pyHanko)",
+    "Text annotation added to page 1 by iText Core 8.0.5"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added (iText also rewrites the document properties)",
+   "bytes": 12549,
+   "sha256": "aa873e9986a51ed43bf7e6f2b04dc592b1ad3e6fa2fe543af03c83ae25a2c54e",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "other (NOT allowed): Objects only some PDF apps read were added",
+      "metadata (allowed): Document properties changed"
+     ],
+     "checksNotPassing": "changes=warn",
+     "field": "Sig1",
+     "status": "unknown"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus hybrid-reference document: throwaway content",
+    "annotations": [
+     "Text",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "hand-built hybrid-reference file (src/hybrid.py): classic table plus /XRefStm; /Info only in an object stream",
+   "note": "MISMATCH (the accepted hybrid false positive, from a real writer): iText keeps /XRefStm in its update's trailer, and writes a comment line (%iText-Core-8.0.5) between the trailer and startxref."
+  },
+  {
+   "file": "lo-default.01-approval.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "lo-default",
+   "steps": [
+    "approval signature (Sig1, visible, PAdES)"
+   ],
+   "expected": "signature 1 valid, no change",
+   "bytes": 21272,
+   "sha256": "1e664a46b361a310b1aa429306660ca1d2dafb459c6aeaed85a19cce198b051d",
+   "validatorAtEaef61f": [
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export, default settings: classic table, PDF 1.7, tagged"
+  },
+  {
+   "file": "lo-default.02-second-signature.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "lo-default",
+   "steps": [
+    "approval signature",
+    "second approval signature (Sig2, new invisible field)"
+   ],
+   "expected": "both valid; signature 1: allowed (signature added)",
+   "bytes": 30031,
+   "sha256": "0d7bbb04812902d256416ba6fecd5263be8e50a89d38ce70d2d014e4a4287ffc",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "signature (allowed): Signature field “Sig2” signed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    },
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig2",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Widget:Sig1",
+     "Widget:Sig2"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export, default settings: classic table, PDF 1.7, tagged"
+  },
+  {
+   "file": "lo-default.04-annotation.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "lo-default",
+   "steps": [
+    "approval signature",
+    "Text annotation added to page 1"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 22098,
+   "sha256": "6b627a9d875cf55245c53565509418fff0ba2f2d8042dfdfd8e8ff54f17227bb",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Text",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export, default settings: classic table, PDF 1.7, tagged"
+  },
+  {
+   "file": "lo-default.05-dss.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "lo-default",
+   "steps": [
+    "approval signature",
+    "validation data (DSS with VRI: certificates and a CRL)"
+   ],
+   "expected": "signature 1 valid; allowed: validation data",
+   "bytes": 24791,
+   "sha256": "fadad1f45204abef434ea6195e6ec07861bd2459fb3b97faf6248a05359ddc72",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export, default settings: classic table, PDF 1.7, tagged"
+  },
+  {
+   "file": "lo-default.06-doc-timestamp.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "lo-default",
+   "steps": [
+    "approval signature",
+    "DSS",
+    "document timestamp (and its DSS update)"
+   ],
+   "expected": "signature 1 valid; allowed: validation data, document timestamp; timestamp valid",
+   "bytes": 36136,
+   "sha256": "5d32deb2bf43425d09437291d58ae3fee2bf67f74356c69195e22be54683f442",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "dss (allowed): Validation data added",
+      "doc-timestamp (allowed): Document timestamp added",
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    },
+    {
+     "changes": [
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Timestamp-5fbf9d04-40fb-4626-bcc4-9c802ea2de95",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Widget:Sig1",
+     "Widget:Timestamp-5fbf9d04-40fb-4626-bcc4-9c802ea2de95"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export, default settings: classic table, PDF 1.7, tagged"
+  },
+  {
+   "file": "lo-default.07-mupdf-annotation.pdf",
+   "writer": "PyMuPDF 2.2 (MuPDF), incremental save",
+   "base": "lo-default",
+   "steps": [
+    "approval signature (pyHanko)",
+    "MuPDF incremental save with a Text annotation"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 22259,
+   "sha256": "70bc0c28d416fcd03c77c1acaefe4f07b34d2aefaa5eafcd643392a47a8f6802",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added",
+      "annotation (allowed): Popup annotation added",
+      "page-content (NOT allowed): Page 1 changed (/MediaBox)"
+     ],
+     "checksNotPassing": "changes=warn",
+     "field": "Sig1",
+     "status": "unknown"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Text",
+     "Widget:Sig1",
+     "Popup"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export, default settings: classic table, PDF 1.7, tagged",
+   "note": "MISMATCH: MuPDF rewrites the page with /MediaBox rounded to single precision (595.303937007874 -> 595.30398), reported as page content."
+  },
+  {
+   "file": "lo-default.08-mupdf-properties.pdf",
+   "writer": "PyMuPDF 2.2 (MuPDF), incremental save",
+   "base": "lo-default",
+   "steps": [
+    "approval signature (pyHanko)",
+    "MuPDF incremental save changing only the document properties (keywords)"
+   ],
+   "expected": "signature 1 valid; allowed: document properties",
+   "bytes": 21734,
+   "sha256": "38ad9b44e4caab1349f393b79486404ab4acb873bd65296410692d7e2b1689d2",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "metadata (allowed): Document properties changed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export, default settings: classic table, PDF 1.7, tagged"
+  },
+  {
+   "file": "lo-default.12-pdfbox-annotation.pdf",
+   "writer": "Apache PDFBox 3.0.3, saveIncremental",
+   "base": "lo-default",
+   "steps": [
+    "approval signature (pyHanko)",
+    "Text annotation added to page 1 by Apache PDFBox 3.0.3"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 21993,
+   "sha256": "549a0c6075c4155ea7d77dcde8290852de0b58acbf2d6f4eaac706ff18e6f3cd",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Text",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export, default settings: classic table, PDF 1.7, tagged"
+  },
+  {
+   "file": "lo-default.13-itext-annotation.pdf",
+   "writer": "iText Core 8.0.5, append mode",
+   "base": "lo-default",
+   "steps": [
+    "approval signature (pyHanko)",
+    "Text annotation added to page 1 by iText Core 8.0.5"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added (iText also rewrites the document properties)",
+   "bytes": 22681,
+   "sha256": "a28f14c4fcbb8537d361474551780181be650b655bc0d62dfcf3925d5734b661",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added",
+      "other (NOT allowed): Other objects changed (/StructElem)",
+      "other (NOT allowed): Other objects changed (/StructTreeRoot)",
+      "metadata (allowed): Document properties changed"
+     ],
+     "checksNotPassing": "changes=warn",
+     "field": "Sig1",
+     "status": "unknown"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Text",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export, default settings: classic table, PDF 1.7, tagged",
+   "note": "MISMATCH: tagged PDF: iText adds the annotation to the structure tree (/StructTreeRoot, a /StructElem), reported as other objects changed."
+  },
+  {
+   "file": "lo-pdfa1.01-approval.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "lo-pdfa1",
+   "steps": [
+    "approval signature (Sig1, visible, PAdES)"
+   ],
+   "expected": "signature 1 valid, no change",
+   "bytes": 36024,
+   "sha256": "d69a6e56a01328f507b72ac18dffbdc4d65eb80b37f98e12bd3b1f610660e756",
+   "validatorAtEaef61f": [
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export as PDF/A-1: classic table, PDF 1.4, tagged, XMP metadata"
+  },
+  {
+   "file": "lo-pdfa1.02-second-signature.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "lo-pdfa1",
+   "steps": [
+    "approval signature",
+    "second approval signature (Sig2, new invisible field)"
+   ],
+   "expected": "both valid; signature 1: allowed (signature added)",
+   "bytes": 45714,
+   "sha256": "0e20ca935b05a8844bf52f31a7d2c57e8e61e6e04b9e007a17db641d4531ff27",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "signature (allowed): Signature field “Sig2” signed",
+      "metadata (allowed): Document properties changed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    },
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig2",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Widget:Sig1",
+     "Widget:Sig2"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export as PDF/A-1: classic table, PDF 1.4, tagged, XMP metadata"
+  },
+  {
+   "file": "lo-pdfa1.04-annotation.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "lo-pdfa1",
+   "steps": [
+    "approval signature",
+    "Text annotation added to page 1"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 37781,
+   "sha256": "7e21f99e09a2c4738aa5655c2bc9fc712e60796d4bfc5d35d716d080404f1b95",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added",
+      "metadata (allowed): Document properties changed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Text",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export as PDF/A-1: classic table, PDF 1.4, tagged, XMP metadata"
+  },
+  {
+   "file": "lo-pdfa1.05-dss.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "lo-pdfa1",
+   "steps": [
+    "approval signature",
+    "validation data (DSS with VRI: certificates and a CRL)"
+   ],
+   "expected": "signature 1 valid; allowed: validation data",
+   "bytes": 40172,
+   "sha256": "f95887f46e1ee70a868db89a0fbdfdda2365a6a2f55bf36636b270c954c61dd0",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "metadata (allowed): Document properties changed",
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export as PDF/A-1: classic table, PDF 1.4, tagged, XMP metadata"
+  },
+  {
+   "file": "lo-pdfa1.06-doc-timestamp.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "lo-pdfa1",
+   "steps": [
+    "approval signature",
+    "DSS",
+    "document timestamp (and its DSS update)"
+   ],
+   "expected": "signature 1 valid; allowed: validation data, document timestamp; timestamp valid",
+   "bytes": 53412,
+   "sha256": "8b2af390ba31824e2620adc1caa6e0e4345bc1e734ef56a7b9dd20e7f4536b9e",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "metadata (allowed): Document properties changed",
+      "dss (allowed): Validation data added",
+      "doc-timestamp (allowed): Document timestamp added",
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    },
+    {
+     "changes": [
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Timestamp-c567e0b4-723c-4084-9396-ff936a62d970",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Widget:Sig1",
+     "Widget:Timestamp-c567e0b4-723c-4084-9396-ff936a62d970"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export as PDF/A-1: classic table, PDF 1.4, tagged, XMP metadata"
+  },
+  {
+   "file": "lo-pdfa1.07-mupdf-annotation.pdf",
+   "writer": "PyMuPDF 2.2 (MuPDF), incremental save",
+   "base": "lo-pdfa1",
+   "steps": [
+    "approval signature (pyHanko)",
+    "MuPDF incremental save with a Text annotation"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 37004,
+   "sha256": "d024405554705fdcc74e9ec896344e0e27c5b99e1fc986042a1da7340054a82b",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added",
+      "annotation (allowed): Popup annotation added",
+      "page-content (NOT allowed): Page 1 changed (/MediaBox)"
+     ],
+     "checksNotPassing": "changes=warn",
+     "field": "Sig1",
+     "status": "unknown"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Text",
+     "Widget:Sig1",
+     "Popup"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export as PDF/A-1: classic table, PDF 1.4, tagged, XMP metadata",
+   "note": "MISMATCH: as lo-default.07 (/MediaBox rounded)."
+  },
+  {
+   "file": "lo-pdfa1.08-mupdf-properties.pdf",
+   "writer": "PyMuPDF 2.2 (MuPDF), incremental save",
+   "base": "lo-pdfa1",
+   "steps": [
+    "approval signature (pyHanko)",
+    "MuPDF incremental save changing only the document properties (keywords)"
+   ],
+   "expected": "signature 1 valid; allowed: document properties",
+   "bytes": 36472,
+   "sha256": "436e424b5db0ae8b0fb8ff89d737e94595df6f584b1a5ebe414c41ed0b66b6f0",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "metadata (allowed): Document properties changed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export as PDF/A-1: classic table, PDF 1.4, tagged, XMP metadata"
+  },
+  {
+   "file": "lo-pdfa1.12-pdfbox-annotation.pdf",
+   "writer": "Apache PDFBox 3.0.3, saveIncremental",
+   "base": "lo-pdfa1",
+   "steps": [
+    "approval signature (pyHanko)",
+    "Text annotation added to page 1 by Apache PDFBox 3.0.3"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 36736,
+   "sha256": "c5c1a58c255af58ddeba9cdcd2a340059995c494fbc61a3ce1b36c61f93d8c2b",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Text",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export as PDF/A-1: classic table, PDF 1.4, tagged, XMP metadata"
+  },
+  {
+   "file": "lo-pdfa1.13-itext-annotation.pdf",
+   "writer": "iText Core 8.0.5, append mode",
+   "base": "lo-pdfa1",
+   "steps": [
+    "approval signature (pyHanko)",
+    "Text annotation added to page 1 by iText Core 8.0.5"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added (iText also rewrites the document properties)",
+   "bytes": 40298,
+   "sha256": "e2fcab9c23190c37d5147d8b452b8599ebda135b0c30deb342705ed16d78a214",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added",
+      "page-content (NOT allowed): Page 1 changed (/Tabs)",
+      "other (NOT allowed): Other objects changed (/StructElem)",
+      "metadata (allowed): Document properties changed",
+      "other (NOT allowed): Other objects changed (/StructTreeRoot)"
+     ],
+     "checksNotPassing": "changes=warn",
+     "field": "Sig1",
+     "status": "unknown"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 1,
+    "text": "Corpus test document Throwaway content written by LibreOffice. Second paragraph.",
+    "annotations": [
+     "Text",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "LibreOffice Writer export as PDF/A-1: classic table, PDF 1.4, tagged, XMP metadata",
+   "note": "MISMATCH: tagged PDF: structure tree updated, and /Tabs set on the page."
+  },
+  {
+   "file": "pike-xrefstream.01-approval.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "pike-xrefstream",
+   "steps": [
+    "approval signature (Sig1, visible, PAdES)"
+   ],
+   "expected": "signature 1 valid, no change",
+   "bytes": 16359,
+   "sha256": "eee74c54e79425174544ba4ced20cad0d6507a9ed6f5cd534777b4b369ac4b05",
+   "validatorAtEaef61f": [
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "the reportlab form re-saved by pikepdf 10.18.4 (qpdf): xref stream and object streams, PDF 1.5"
+  },
+  {
+   "file": "pike-xrefstream.02-second-signature.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "pike-xrefstream",
+   "steps": [
+    "approval signature",
+    "second approval signature (Sig2, new invisible field)"
+   ],
+   "expected": "both valid; signature 1: allowed (signature added)",
+   "bytes": 25400,
+   "sha256": "3f960194c0de7d7b6a316ce0a3b7a0e2926987fa3c36ad7e12659ad30dc27f88",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "signature (allowed): Signature field “Sig2” signed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    },
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig2",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1",
+     "Widget:Sig2"
+    ]
+   },
+   "baseDescription": "the reportlab form re-saved by pikepdf 10.18.4 (qpdf): xref stream and object streams, PDF 1.5"
+  },
+  {
+   "file": "pike-xrefstream.03-form-fill.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "pike-xrefstream",
+   "steps": [
+    "approval signature",
+    "form fill: /V and a new appearance for Name"
+   ],
+   "expected": "signature 1 valid; allowed: form fill (Name)",
+   "bytes": 17496,
+   "sha256": "70f69318e55cd4c49dd96855c64f73879ac0f95f4404f2aa78aacfd16f9cccda",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "form-fill (allowed): Form field “Name” filled in"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name=Ana Test",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "the reportlab form re-saved by pikepdf 10.18.4 (qpdf): xref stream and object streams, PDF 1.5"
+  },
+  {
+   "file": "pike-xrefstream.04-annotation.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "pike-xrefstream",
+   "steps": [
+    "approval signature",
+    "Text annotation added to page 1"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 17387,
+   "sha256": "d5fe188999fccb5d28ee53a64e32a70292dc06f95227e3c44a40c43deb03026b",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Text",
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "the reportlab form re-saved by pikepdf 10.18.4 (qpdf): xref stream and object streams, PDF 1.5"
+  },
+  {
+   "file": "pike-xrefstream.05-dss.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "pike-xrefstream",
+   "steps": [
+    "approval signature",
+    "validation data (DSS with VRI: certificates and a CRL)"
+   ],
+   "expected": "signature 1 valid; allowed: validation data",
+   "bytes": 19851,
+   "sha256": "40936a14458016aad0a3af809c49a62830b5d088fb7b0b3d265524b2d2ff8eaa",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "the reportlab form re-saved by pikepdf 10.18.4 (qpdf): xref stream and object streams, PDF 1.5"
+  },
+  {
+   "file": "pike-xrefstream.06-doc-timestamp.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "pike-xrefstream",
+   "steps": [
+    "approval signature",
+    "DSS",
+    "document timestamp (and its DSS update)"
+   ],
+   "expected": "signature 1 valid; allowed: validation data, document timestamp; timestamp valid",
+   "bytes": 31599,
+   "sha256": "9f068c9020668caf4af6956a2f06b186030c7a9ab356e9d96ae5e118b48307a4",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "dss (allowed): Validation data added",
+      "doc-timestamp (allowed): Document timestamp added",
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    },
+    {
+     "changes": [
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Timestamp-f1b8558d-d14d-4233-92b9-73ff34c817d2",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1",
+     "Widget:Timestamp-f1b8558d-d14d-4233-92b9-73ff34c817d2"
+    ]
+   },
+   "baseDescription": "the reportlab form re-saved by pikepdf 10.18.4 (qpdf): xref stream and object streams, PDF 1.5"
+  },
+  {
+   "file": "pike-xrefstream.07-mupdf-annotation.pdf",
+   "writer": "PyMuPDF 2.2 (MuPDF), incremental save",
+   "base": "pike-xrefstream",
+   "steps": [
+    "approval signature (pyHanko)",
+    "MuPDF incremental save with a Text annotation"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 17374,
+   "sha256": "4f4309c72084df876aba11f368b63f8457d530e84abbb1fcd34eece24b93b527",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added",
+      "annotation (allowed): Popup annotation added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Text",
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1",
+     "Popup"
+    ]
+   },
+   "baseDescription": "the reportlab form re-saved by pikepdf 10.18.4 (qpdf): xref stream and object streams, PDF 1.5"
+  },
+  {
+   "file": "pike-xrefstream.08-mupdf-properties.pdf",
+   "writer": "PyMuPDF 2.2 (MuPDF), incremental save",
+   "base": "pike-xrefstream",
+   "steps": [
+    "approval signature (pyHanko)",
+    "MuPDF incremental save changing only the document properties (keywords)"
+   ],
+   "expected": "signature 1 valid; allowed: document properties",
+   "bytes": 16889,
+   "sha256": "a37c1c92e36c0d13a958aa0205a82e8f5709d84a58e59dfb9159d3b654e2e7e9",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "metadata (allowed): Document properties changed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "the reportlab form re-saved by pikepdf 10.18.4 (qpdf): xref stream and object streams, PDF 1.5"
+  },
+  {
+   "file": "pike-xrefstream.09-certified-p2.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "pike-xrefstream",
+   "steps": [
+    "empty signature field Sig2 added",
+    "certification signature, DocMDP P=2 (Sig1)"
+   ],
+   "expected": "certification valid, no change",
+   "bytes": 17907,
+   "sha256": "c2120109bed32c3636a60a7a731ca2531881ec8c4bf9e073ebed248813f456f8",
+   "validatorAtEaef61f": [
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig2",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "the reportlab form re-saved by pikepdf 10.18.4 (qpdf): xref stream and object streams, PDF 1.5"
+  },
+  {
+   "file": "pike-xrefstream.10-certified-p2-fill.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "pike-xrefstream",
+   "steps": [
+    "certification P=2",
+    "form fill (Notes)"
+   ],
+   "expected": "certification valid; allowed: form fill (Notes)",
+   "bytes": 19075,
+   "sha256": "0015a1642a7a8367ab9d28086bb26e09872f3a0273a05282259928e663a99cfe",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "form-fill (allowed): Form field “Notes” filled in"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes=Filled after certifying",
+     "Widget:Agree=Off",
+     "Widget:Sig2",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "the reportlab form re-saved by pikepdf 10.18.4 (qpdf): xref stream and object streams, PDF 1.5"
+  },
+  {
+   "file": "pike-xrefstream.11-certified-p2-fill-signature.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "pike-xrefstream",
+   "steps": [
+    "certification P=2",
+    "form fill (Notes)",
+    "approval signature in the existing field Sig2"
+   ],
+   "expected": "both valid; certification: allowed: form fill, signature in an existing field",
+   "bytes": 29243,
+   "sha256": "04d066c5d46ef77487b4f367d095837c73c0bc606bf7d19caf5cf29dd044bb86",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "form-fill (allowed): Form field “Notes” filled in",
+      "signature (allowed): Signature field “Sig2” signed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    },
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig2",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes=Filled after certifying",
+     "Widget:Agree=Off",
+     "Widget:Sig2",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "the reportlab form re-saved by pikepdf 10.18.4 (qpdf): xref stream and object streams, PDF 1.5"
+  },
+  {
+   "file": "pike-xrefstream.12-pdfbox-annotation.pdf",
+   "writer": "Apache PDFBox 3.0.3, saveIncremental",
+   "base": "pike-xrefstream",
+   "steps": [
+    "approval signature (pyHanko)",
+    "Text annotation added to page 1 by Apache PDFBox 3.0.3"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 18005,
+   "sha256": "7dff3035478b1a94abc512792bc0b2e4fe594ba2101f85b47d4bec975cb2286b",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Text",
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "the reportlab form re-saved by pikepdf 10.18.4 (qpdf): xref stream and object streams, PDF 1.5"
+  },
+  {
+   "file": "pike-xrefstream.13-itext-annotation.pdf",
+   "writer": "iText Core 8.0.5, append mode",
+   "base": "pike-xrefstream",
+   "steps": [
+    "approval signature (pyHanko)",
+    "Text annotation added to page 1 by iText Core 8.0.5"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added (iText also rewrites the document properties)",
+   "bytes": 17423,
+   "sha256": "be8fe516ddcdb5e1beb70cd40d0614ec91071383a7ab1ae460b11978885dafc2",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added",
+      "metadata (allowed): Document properties changed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Text",
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "the reportlab form re-saved by pikepdf 10.18.4 (qpdf): xref stream and object streams, PDF 1.5"
+  },
+  {
+   "file": "rl-classic.01-approval.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "rl-classic",
+   "steps": [
+    "approval signature (Sig1, visible, PAdES)"
+   ],
+   "expected": "signature 1 valid, no change",
+   "bytes": 19050,
+   "sha256": "59f43c8b4925330f4fbd10b66ee023905d1c5d897892424903ab3f771ec45896",
+   "validatorAtEaef61f": [
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "reportlab 5.1.3: classic table, PDF 1.4, AcroForm (Name, Notes, Agree)"
+  },
+  {
+   "file": "rl-classic.02-second-signature.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "rl-classic",
+   "steps": [
+    "approval signature",
+    "second approval signature (Sig2, new invisible field)"
+   ],
+   "expected": "both valid; signature 1: allowed (signature added)",
+   "bytes": 28083,
+   "sha256": "5832115af6d47000e4e3e1559b688ea69a86db47bc029e4309a8616f7f6b74bf",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "signature (allowed): Signature field “Sig2” signed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    },
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig2",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1",
+     "Widget:Sig2"
+    ]
+   },
+   "baseDescription": "reportlab 5.1.3: classic table, PDF 1.4, AcroForm (Name, Notes, Agree)"
+  },
+  {
+   "file": "rl-classic.03-form-fill.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "rl-classic",
+   "steps": [
+    "approval signature",
+    "form fill: /V and a new appearance for Name"
+   ],
+   "expected": "signature 1 valid; allowed: form fill (Name)",
+   "bytes": 20143,
+   "sha256": "01bf85b6898ef3df53de59d2723f6de69bdc2665f4d38f4adb455eb70b611e6c",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "form-fill (allowed): Form field “Name” filled in",
+      "metadata (allowed): Document properties changed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name=Ana Test",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "reportlab 5.1.3: classic table, PDF 1.4, AcroForm (Name, Notes, Agree)"
+  },
+  {
+   "file": "rl-classic.04-annotation.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "rl-classic",
+   "steps": [
+    "approval signature",
+    "Text annotation added to page 1"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 20036,
+   "sha256": "17de0a386ee75a1747dc145cad3dcbf39f7b9845f91a86d3264980f6e114e1fc",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added",
+      "metadata (allowed): Document properties changed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Text",
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "reportlab 5.1.3: classic table, PDF 1.4, AcroForm (Name, Notes, Agree)"
+  },
+  {
+   "file": "rl-classic.05-dss.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "rl-classic",
+   "steps": [
+    "approval signature",
+    "validation data (DSS with VRI: certificates and a CRL)"
+   ],
+   "expected": "signature 1 valid; allowed: validation data",
+   "bytes": 22565,
+   "sha256": "abd538e996214edc220d1ba323a48061a6155e5df8dba50334db47d2ce47714e",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "dss (allowed): Validation data added",
+      "metadata (allowed): Document properties changed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "reportlab 5.1.3: classic table, PDF 1.4, AcroForm (Name, Notes, Agree)"
+  },
+  {
+   "file": "rl-classic.06-doc-timestamp.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "rl-classic",
+   "steps": [
+    "approval signature",
+    "DSS",
+    "document timestamp (and its DSS update)"
+   ],
+   "expected": "signature 1 valid; allowed: validation data, document timestamp; timestamp valid",
+   "bytes": 34277,
+   "sha256": "3e2141fe293f4042361b6563b664165ceb3c91dd0132fc2d69f250d21220c800",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "dss (allowed): Validation data added",
+      "metadata (allowed): Document properties changed",
+      "doc-timestamp (allowed): Document timestamp added",
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    },
+    {
+     "changes": [
+      "dss (allowed): Validation data added"
+     ],
+     "checksNotPassing": "",
+     "field": "Timestamp-d449eff0-c51a-478b-b089-3f3394fad2cd",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1",
+     "Widget:Timestamp-d449eff0-c51a-478b-b089-3f3394fad2cd"
+    ]
+   },
+   "baseDescription": "reportlab 5.1.3: classic table, PDF 1.4, AcroForm (Name, Notes, Agree)"
+  },
+  {
+   "file": "rl-classic.07-mupdf-annotation.pdf",
+   "writer": "PyMuPDF 2.2 (MuPDF), incremental save",
+   "base": "rl-classic",
+   "steps": [
+    "approval signature (pyHanko)",
+    "MuPDF incremental save with a Text annotation"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 20059,
+   "sha256": "dd9500b08e8641683e6fffb4bc4c7a39a5ba1c3b91ba8e7e53ff7ea9ee4e5d6a",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added",
+      "annotation (allowed): Popup annotation added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Text",
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1",
+     "Popup"
+    ]
+   },
+   "baseDescription": "reportlab 5.1.3: classic table, PDF 1.4, AcroForm (Name, Notes, Agree)"
+  },
+  {
+   "file": "rl-classic.08-mupdf-properties.pdf",
+   "writer": "PyMuPDF 2.2 (MuPDF), incremental save",
+   "base": "rl-classic",
+   "steps": [
+    "approval signature (pyHanko)",
+    "MuPDF incremental save changing only the document properties (keywords)"
+   ],
+   "expected": "signature 1 valid; allowed: document properties",
+   "bytes": 19526,
+   "sha256": "7386ca426cb20c31142b6b299018595be769636349412672cabd8e08782ea196",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "metadata (allowed): Document properties changed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "reportlab 5.1.3: classic table, PDF 1.4, AcroForm (Name, Notes, Agree)"
+  },
+  {
+   "file": "rl-classic.09-certified-p2.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "rl-classic",
+   "steps": [
+    "empty signature field Sig2 added",
+    "certification signature, DocMDP P=2 (Sig1)"
+   ],
+   "expected": "certification valid, no change",
+   "bytes": 20608,
+   "sha256": "78c9025762a9887c9bac38fc3a399534dd69beca90c71bb22d86555f06cd3685",
+   "validatorAtEaef61f": [
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig2",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "reportlab 5.1.3: classic table, PDF 1.4, AcroForm (Name, Notes, Agree)"
+  },
+  {
+   "file": "rl-classic.10-certified-p2-fill.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "rl-classic",
+   "steps": [
+    "certification P=2",
+    "form fill (Notes)"
+   ],
+   "expected": "certification valid; allowed: form fill (Notes)",
+   "bytes": 21732,
+   "sha256": "ba79a405e324de71a4604c639c97c420a94f91d2ad0efcd18a1b8d5903c9e77d",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "form-fill (allowed): Form field “Notes” filled in"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes=Filled after certifying",
+     "Widget:Agree=Off",
+     "Widget:Sig2",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "reportlab 5.1.3: classic table, PDF 1.4, AcroForm (Name, Notes, Agree)"
+  },
+  {
+   "file": "rl-classic.11-certified-p2-fill-signature.pdf",
+   "writer": "pyHanko 0.38.2",
+   "base": "rl-classic",
+   "steps": [
+    "certification P=2",
+    "form fill (Notes)",
+    "approval signature in the existing field Sig2"
+   ],
+   "expected": "both valid; certification: allowed: form fill, signature in an existing field",
+   "bytes": 31890,
+   "sha256": "50561ee9b5ac51d01c3c0aadb2bc99dd003e971f5b0d4417020b214259434063",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "form-fill (allowed): Form field “Notes” filled in",
+      "signature (allowed): Signature field “Sig2” signed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    },
+    {
+     "changes": null,
+     "checksNotPassing": "",
+     "field": "Sig2",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Widget:Name",
+     "Widget:Notes=Filled after certifying",
+     "Widget:Agree=Off",
+     "Widget:Sig2",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "reportlab 5.1.3: classic table, PDF 1.4, AcroForm (Name, Notes, Agree)"
+  },
+  {
+   "file": "rl-classic.12-pdfbox-annotation.pdf",
+   "writer": "Apache PDFBox 3.0.3, saveIncremental",
+   "base": "rl-classic",
+   "steps": [
+    "approval signature (pyHanko)",
+    "Text annotation added to page 1 by Apache PDFBox 3.0.3"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added",
+   "bytes": 20725,
+   "sha256": "96bd615beda3403312b1d88646216ad78fa1d7717ba2860c9cb4be3b05eb915a",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Text",
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "reportlab 5.1.3: classic table, PDF 1.4, AcroForm (Name, Notes, Agree)"
+  },
+  {
+   "file": "rl-classic.13-itext-annotation.pdf",
+   "writer": "iText Core 8.0.5, append mode",
+   "base": "rl-classic",
+   "steps": [
+    "approval signature (pyHanko)",
+    "Text annotation added to page 1 by iText Core 8.0.5"
+   ],
+   "expected": "signature 1 valid; allowed: annotation added (iText also rewrites the document properties)",
+   "bytes": 20087,
+   "sha256": "0803348b52fbe650bb536030cd4c39b19a58fcbbc7d65637a9bfb5a45529dd92",
+   "validatorAtEaef61f": [
+    {
+     "changes": [
+      "annotation (allowed): Comment added",
+      "metadata (allowed): Document properties changed"
+     ],
+     "checksNotPassing": "",
+     "field": "Sig1",
+     "status": "valid"
+    }
+   ],
+   "pdfjs6.5.438": {
+    "pages": 2,
+    "text": "Corpus test form: throwaway content Name Notes Agree",
+    "annotations": [
+     "Text",
+     "Widget:Name",
+     "Widget:Notes",
+     "Widget:Agree=Off",
+     "Widget:Sig1"
+    ]
+   },
+   "baseDescription": "reportlab 5.1.3: classic table, PDF 1.4, AcroForm (Name, Notes, Agree)"
+  }
+ ]
+}

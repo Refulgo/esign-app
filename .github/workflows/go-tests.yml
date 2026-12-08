@@ -1,0 +1,39 @@
+name: Internal GO Tests
+
+# Every push, which includes a pull request merged into main.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: go-tests-${{ github.ref }}
+  # A newer push to a branch replaces its running check; main runs every one.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test:
+    # macOS: several packages are cgo against AppKit, PDFKit, Vision and the
+    # Keychain, and the services use the Wails runtime.
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      # ./internal/... only: main.go embeds frontend/dist, which a frontend
+      # build makes.
+      - name: Vet
+        run: go vet ./internal/...
+
+      - name: Test
+        run: go test ./internal/...
+
+      # The release build's package set.
+      - name: Test (production tags)
+        run: go test -tags production ./internal/...

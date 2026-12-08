@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<dict>
+		<key>CFBundleDocumentTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeExtensions</key>
+				<array>
+					<string>pdf</string>
+				</array>
+				<key>CFBundleTypeIconFile</key>
+				<string/>
+				<key>CFBundleTypeMimeType</key>
+				<string>application/pdf</string>
+				<key>CFBundleTypeName</key>
+				<string>PDF Document</string>
+				<key>CFBundleTypeRole</key>
+				<string>Viewer</string>
+			</dict>
+		</array>
+		<key>CFBundleExecutable</key>
+		<string>Refulgo eSign</string>
+		<key>CFBundleGetInfoString</key>
+		<string>-</string>
+		<key>CFBundleIconFile</key>
+		<string>icons</string>
+		<key>CFBundleIconName</key>
+		<string>appicon</string>
+		<key>CFBundleIdentifier</key>
+		<string>eu.refulgo.esign</string>
+		<key>CFBundleName</key>
+		<string>Refulgo eSign</string>
+		<key>CFBundlePackageType</key>
+		<string>APPL</string>
+		<key>CFBundleShortVersionString</key>
+		<string>1.1.0</string>
+		<key>CFBundleVersion</key>
+		<string>1.1.0</string>
+		<key>LSMinimumSystemVersion</key>
+		<string>13.0.0</string>
+		<key>NSHighResolutionCapable</key>
+		<string>true</string>
+		<key>NSHumanReadableCopyright</key>
+		<string>(c) 2026 Rares Development Solutions SRL. Refulgo is a trademark of Rares Development Solutions SRL.</string>
+	</dict>
+</plist>

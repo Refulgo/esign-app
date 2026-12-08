@@ -1,0 +1,45 @@
+{
+ "dup-index-t1first.pdf": {
+  "error": "Page dictionary kid reference points to wrong type of object."
+ },
+ "dup-index-t2first.pdf": {
+  "pages": 1,
+  "text": "EVIL dup-index T2-first",
+  "annotations": []
+ },
+ "dupkey-member-rev.pdf": {
+  "pages": 1,
+  "text": "What the signer saw",
+  "annotations": []
+ },
+ "dupkey-member.pdf": {
+  "pages": 1,
+  "text": "EVIL dup-key member",
+  "annotations": []
+ },
+ "indirect-length.pdf": {
+  "pages": 1,
+  "text": "EVIL indirect length",
+  "annotations": []
+ },
+ "objstm-extends.pdf": {
+  "pages": 1,
+  "text": "EVIL extends",
+  "annotations": []
+ },
+ "size-boundary-3.pdf": {
+  "pages": 1,
+  "text": "EVIL size boundary",
+  "annotations": []
+ },
+ "size-boundary-4.pdf": {
+  "pages": 1,
+  "text": "EVIL size boundary",
+  "annotations": []
+ },
+ "size-boundary-61.pdf": {
+  "pages": 1,
+  "text": "EVIL size boundary",
+  "annotations": []
+ }
+}

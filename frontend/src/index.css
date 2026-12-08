@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Inter";
+  src: url("/Inter-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* ---- Design tokens (light) ---- */
+:root {
+  /* chrome = tab bar + rails; bg = workspace & panels; surface-2 = pills & cards */
+  --c-bg: #ffffff;
+  --c-surface: #f4f4f6;
+  --c-surface-2: #eeeef1;
+  --c-line: #e4e4e8;
+  --c-fg: #1c1c21;
+  --c-fg-muted: #73737d;
+  --c-canvas: #f2f2f4;
+
+  --c-accent: #7c83ff;
+  --c-accent-hover: #6a71f0;
+
+  --c-valid: #16a34a;
+  --c-warning: #d97706;
+  --c-invalid: #dc2626;
+
+  /* Fillable form fields over a page (white in both themes). */
+  --c-field: #dbe6ff;
+  --c-field-focus: #2563eb;
+
+  color-scheme: light;
+}
+
+/* ---- Design tokens (dark) ---- */
+.dark {
+  --c-bg: #17171a;
+  --c-surface: #0e0e10;
+  --c-surface-2: #222226;
+  --c-line: #2b2b30;
+  --c-fg: #f4f4f5;
+  --c-fg-muted: #9d9da6;
+  --c-canvas: #0e0e10;
+
+  --c-accent: #7c83ff;
+  --c-accent-hover: #959bff;
+
+  --c-valid: #22c55e;
+  --c-warning: #f59e0b;
+  --c-invalid: #ef4444;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-line);
+  --color-fg: var(--c-fg);
+  --color-fg-muted: var(--c-fg-muted);
+  --color-canvas: var(--c-canvas);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-valid: var(--c-valid);
+  --color-warning: var(--c-warning);
+  --color-invalid: var(--c-invalid);
+  --color-field: var(--c-field);
+  --color-field-focus: var(--c-field-focus);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-script: "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--c-surface);
+    color: var(--c-fg);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--c-accent) 25%, transparent);
+  }
+
+  button {
+    cursor: default;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 1px;
+  }
+}
+
+/* Wails window dragging */
+.drag {
+  --wails-draggable: drag;
+}
+.no-drag {
+  --wails-draggable: no-drag;
+}
+
+/* Thin, unobtrusive scrollbars */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line) transparent;
+}
+
+/* ---- PDF.js text layer (subset of pdfjs-dist/web/pdf_viewer.css) ---- */
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  transform-origin: 0 0;
+  z-index: 0;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.textLayer .markedContent {
+  display: contents;
+}
+.textLayer ::selection {
+  background: color-mix(in oklab, var(--c-accent) 30%, transparent);
+  color: transparent;
+}
+.textLayer .highlight {
+  background: rgb(255 200 0 / 0.45);
+  border-radius: 2px;
+}

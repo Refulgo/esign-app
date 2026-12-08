@@ -1,0 +1,37 @@
+{
+ "edge-hash.pdf": {
+  "pages": 1,
+  "text": "What the signer saw",
+  "annotations": []
+ },
+ "edge-lt.pdf": {
+  "pages": 1,
+  "text": "What the signer saw",
+  "annotations": []
+ },
+ "edge-nul.pdf": {
+  "pages": 1,
+  "text": "What the signer saw",
+  "annotations": []
+ },
+ "edge-paren.pdf": {
+  "pages": 1,
+  "text": "What the signer saw",
+  "annotations": []
+ },
+ "edge-slash.pdf": {
+  "pages": 1,
+  "text": "What the signer saw",
+  "annotations": []
+ },
+ "edge-space.pdf": {
+  "pages": 1,
+  "text": "What the signer saw",
+  "annotations": []
+ },
+ "edge-tab.pdf": {
+  "pages": 1,
+  "text": "What the signer saw",
+  "annotations": []
+ }
+}

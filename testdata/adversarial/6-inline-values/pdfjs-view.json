@@ -1,0 +1,37 @@
+{
+ "name-hex-dup-benignlast.pdf": {
+  "pages": 1,
+  "text": "What the signer saw",
+  "annotations": []
+ },
+ "name-hex-dup-evillast.pdf": {
+  "pages": 1,
+  "text": "EVIL inline",
+  "annotations": []
+ },
+ "name-hex-only.pdf": {
+  "pages": 1,
+  "text": "EVIL inline",
+  "annotations": []
+ },
+ "num-gen-leadingzero.pdf": {
+  "pages": 1,
+  "text": "EVIL inline",
+  "annotations": []
+ },
+ "num-leadingzero.pdf": {
+  "pages": 1,
+  "text": "EVIL inline",
+  "annotations": []
+ },
+ "ref-with-comment.pdf": {
+  "pages": 1,
+  "text": "EVIL inline",
+  "annotations": []
+ },
+ "string-escape-decoy.pdf": {
+  "pages": 1,
+  "text": "What the signer saw",
+  "annotations": []
+ }
+}
